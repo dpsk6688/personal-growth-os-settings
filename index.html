@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人成长操作手册 & 决策日记</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="成长手册" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-alt: #0b1220;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --success: #22c55e;
+        --danger: #ef4444;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    header h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    header p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .progress-text { font-size: 0.85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-danger { color: var(--danger); }
+    .btn-danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    .cat-title { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: var(--primary); }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checklist-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-content { flex: 1; }
+    .item-label { font-weight: 500; font-size: 0.95rem; }
+    .item-sub { font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; }
+    .checklist-item.checked .item-label { text-decoration: line-through; color: var(--text-muted); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .field textarea { min-height: 68px; resize: vertical; }
+
+    .inline-checks {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    .inline-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-divider {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 18px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .history-title { font-weight: 600; font-size: 0.96rem; }
+    .history-meta { font-size: 0.8rem; color: var(--text-muted); }
+    .history-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 20px 0;
+    }
+
+    .template-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .template-header h2 { font-size: 1rem; font-weight: 600; }
+
+    pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .mini-box strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    footer { text-align: center; margin-top: 32px; font-size: 0.82rem; color: var(--text-muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>个人成长操作手册 &amp; 决策日记</h1>
+        <p>靠系统而不是意志力 · 勾选状态与日记历史均保存在本地浏览器</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" onclick="exportBackup()">导出备份 JSON</button>
+        <button class="btn" onclick="document.getElementById('import-file').click()">从 JSON 恢复</button>
+        <button class="btn" onclick="shareApp()">分享 / 复制网址</button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="decision">18项决策清单</button>
+      <button class="tab-btn" data-tab="cycle">周期执行清单</button>
+      <button class="tab-btn" data-tab="templates">决策日记（填写 &amp; 导出）</button>
+      <button class="tab-btn" data-tab="manual">急救包与速览</button>
+    </nav>
+
+    <!-- Tab 1: 18项决策检查清单 -->
+    <section id="tab-decision" class="panel active">
+      <div class="card">
+        <div class="progress-bar-wrap">
+          <div class="progress-track"><div id="prog-decision" class="progress-fill"></div></div>
+          <span id="text-decision" class="progress-text">0 / 18</span>
+          <button class="btn" onclick="resetGroup('decision')">重置勾选</button>
+        </div>
+      </div>
+      <div id="list-decision"></div>
+    </section>
+
+    <!-- Tab 2: 周期执行清单 -->
+    <section id="tab-cycle" class="panel">
+      <div class="card">
+        <div class="progress-bar-wrap">
+          <div class="progress-track"><div id="prog-cycle" class="progress-fill"></div></div>
+          <span id="text-cycle" class="progress-text">0 / 12</span>
+          <button class="btn" onclick="resetGroup('cycle')">重置勾选</button>
+        </div>
+      </div>
+      <div id="list-cycle"></div>
+    </section>
+
+    <!-- Tab 3: 决策日记表单 + 历史记录 + 空白模板 -->
+    <section id="tab-templates" class="panel">
+      <div class="card">
+        <div class="template-header">
+          <h2 id="form-heading">新建决策日记</h2>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="mode-short" onclick="setFormMode('short')">3 分钟极简版</button>
+            <button type="button" class="mode-btn" id="mode-full" onclick="setFormMode('full')">完整版</button>
+          </div>
+        </div>
+
+        <input type="hidden" id="f-id" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-title">一句话标题 / 决定 *</label>
+            <input type="text" id="f-title" placeholder="例如：是否接手 Q1 数据中台项目？" />
+          </div>
+          <div class="field">
+            <label for="f-date">日期</label>
+            <input type="date" id="f-date" />
+          </div>
+        </div>
+
+        <!-- 极简版字段 -->
+        <div id="fields-short">
+          <div class="field">
+            <label for="s-goal">目标（真正想达成什么结果？）</label>
+            <textarea id="s-goal" placeholder="用一句话写清核心目标..."></textarea>
+          </div>
+          <div class="field">
+            <label for="s-choice">选择与底线（决定怎么做？最坏不能接受什么、怎么防？）</label>
+            <textarea id="s-choice" placeholder="例如：先试行 1 个月，最坏情况提前沟通保底..."></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="s-prob">把握概率（%）</label>
+              <input type="number" id="s-prob" min="0" max="100" placeholder="例如：75" />
+            </div>
+            <div class="field">
+              <label for="s-stop">撤退线（出现什么信号立刻调整？）</label>
+              <input type="text" id="s-stop" placeholder="例如：连续 2 周延期或资源不到位" />
+            </div>
+          </div>
+          <div class="field">
+            <label>偏见速查</label>
+            <div class="inline-checks">
+              <label><input type="checkbox" id="s-b1" /> 没因沉没成本硬撑</label>
+              <label><input type="checkbox" id="s-b2" /> 找过至少一个反对意见</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 完整版额外字段 -->
+        <div id="fields-full" style="display: none;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fl-review-date">复盘提醒日</label>
+              <input type="date" id="fl-review-date" />
+            </div>
+            <div class="field">
+              <label for="fl-cat">决策类别</label>
+              <select id="fl-cat">
+                <option value="工作项目">工作项目</option>
+                <option value="职业发展">职业发展</option>
+                <option value="合作与人际">合作与人际</option>
+                <option value="财务与投入">财务与投入</option>
+                <option value="个人成长">个人成长</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fl-mood">当前情绪状态</label>
+              <select id="fl-mood">
+                <option value="平静">平静</option>
+                <option value="焦虑">焦虑</option>
+                <option value="兴奋">兴奋</option>
+                <option value="疲惫">疲惫</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-divider">一、决策前：把思考固定下来</div>
+          <div class="field">
+            <label for="fl-problem">1. 我要解决的核心问题（未知量）</label>
+            <textarea id="fl-problem"></textarea>
+          </div>
+          <div class="field">
+            <label for="fl-facts">已知的关键事实与数据</label>
+            <textarea id="fl-facts"></textarea>
+          </div>
+          <div class="field">
+            <label for="fl-limits">硬性限制条件（时间 / 预算 / 精力 / 底线）</label>
+            <textarea id="fl-limits"></textarea>
+          </div>
+          <div class="field">
+            <label for="fl-choice">2. 我的最终选择（及放弃的备选方案）</label>
+            <textarea id="fl-choice"></textarea>
+          </div>
+          <div class="field">
+            <label for="fl-outcome">预期结果（从终局倒推：3个月/1年后的可衡量画面）</label>
+            <textarea id="fl-outcome"></textarea>
+          </div>
+          <div class="field">
+            <label for="fl-premortem">逆向避险（做什么一定会毁掉这件事？如何提前规避？）</label>
+            <textarea id="fl-premortem"></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fl-prob">3. 成功概率预估（%）</label>
+              <input type="number" id="fl-prob" min="0" max="100" placeholder="例如：65" />
+            </div>
+            <div class="field">
+              <label for="fl-falsify">可证伪条件（什么事实出现说明我想错了？）</label>
+              <input type="text" id="fl-falsify" />
+            </div>
+          </div>
+          <div class="field">
+            <label>认知偏见自查</label>
+            <div class="inline-checks">
+              <label><input type="checkbox" id="fl-b1" /> 确认偏见（找过反对意见）</label>
+              <label><input type="checkbox" id="fl-b2" /> 沉没成本（从零开始仍会选它）</label>
+              <label><input type="checkbox" id="fl-b3" /> 能力圈（核心变量可控）</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 通用复盘区 -->
+        <div class="section-divider">事后复盘（可选，以后从历史记录点“编辑”补填）</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="r-gap">结果 vs 预期</label>
+            <select id="r-gap">
+              <option value="">暂未复盘</option>
+              <option value="超预期">超预期</option>
+              <option value="符合预期">符合预期</option>
+              <option value="不如预期">不如预期</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-new-prob">贝叶斯更新后成功率（%）</label>
+            <input type="number" id="r-new-prob" min="0" max="100" placeholder="复盘时填写" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-actual">实际结果与根因（五问法 / 运气与能力拆分）</label>
+          <textarea id="r-actual" placeholder="发生了什么？哪些可复制，哪些是运气？"></textarea>
+        </div>
+        <div class="field">
+          <label for="r-rule">一句话沉淀（下次遇到 ____，优先 ____，避免 ____。）</label>
+          <input type="text" id="r-rule" placeholder="下次遇到 ____，优先 ____，避免 ____。" />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" onclick="saveEntry(false)">保存到历史记录</button>
+          <button type="button" class="btn" onclick="saveEntry(true)">保存并导出 .md 文件</button>
+          <button type="button" class="btn" onclick="copyCurrentFormMd()">复制当前为 Markdown</button>
+          <button type="button" class="btn" onclick="clearForm()">清空重写</button>
+        </div>
+      </div>
+
+      <!-- 历史记录 -->
+      <div class="card">
+        <div class="template-header">
+          <h2>历史记录（保存在本地浏览器）</h2>
+          <span id="history-count" class="progress-text">0 条</span>
+        </div>
+        <div id="history-list"></div>
+      </div>
+
+      <!-- 空白模板备用 -->
+      <details class="card">
+        <summary style="cursor:pointer;font-weight:600;color:var(--primary);">查看 / 复制空白 Markdown 模板源码</summary>
+        <div style="margin-top:16px;">
+          <div class="template-header">
+            <h2>3 分钟极简快记版（空白）</h2>
+            <button class="btn" onclick="copyText('tpl-short')">一键复制</button>
+          </div>
+          <pre id="tpl-short"></pre>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="template-header">
+            <h2>决策日记完整版（空白）</h2>
+            <button class="btn" onclick="copyText('tpl-full')">一键复制</button>
+          </div>
+          <pre id="tpl-full"></pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- Tab 4: 急救包与速览 -->
+    <section id="tab-manual" class="panel">
+      <div class="card">
+        <h2 class="cat-title">高频卡点“急救包”</h2>
+        <div class="manual-grid">
+          <div class="mini-box"><strong>拖延不想开始</strong>把大目标拆成当下就能做的一小步（消除杏仁核焦虑），只要求自己“启动 10 分钟”。</div>
+          <div class="mini-box"><strong>频繁走神刷手机</strong>物理隔离手机（放另一个房间）+ 20–25 分钟专注 / 5 分钟换脑 + 交错练习换角度。</div>
+          <div class="mini-box"><strong>卡关想死磕</strong>停止蛮力硬碰，拉高视角做“系统性搜索”或放松限制条件（先做最小可行版本 MVP）。</div>
+          <div class="mini-box"><strong>中断后想放弃</strong>允许偶然中断，第二天用“10 分钟极简版”立刻续上；强化身份认同：我是一个终身学习者。</div>
+          <div class="mini-box"><strong>精力底座维护</strong>保证睡眠 + 规律有氧运动（巩固海马体记忆、增强前额叶自控力、降低焦虑）。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="cat-title">固定运转节奏</h2>
+        <div class="manual-grid">
+          <div class="mini-box"><strong>每天（40–50 分钟）</strong>跑一遍“每日学习 6 步闭环” + 睡前 1 分钟打勾记录。</div>
+          <div class="mini-box"><strong>每周日（10 分钟）</strong>问 3 句：新装进哪个工具？有没有变换场景？最大卡点怎么降级？</div>
+          <div class="mini-box"><strong>每半月（20 分钟）</strong>抽离日常，用决策模型审视核心瓶颈，新增或复盘 1 篇决策日记。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      基于《超级思维》《够用一生的七个思维模型》《如何解题》《超速进步》《上瘾式学习》《大脑修复术》整理
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DECISION_DATA = [
+      { category: "第一步：理解问题与看清系统", items: [
+        { id: "d1", label: "明确未知量、已知数据与限制条件", sub: "源自《如何解题》：用自己的话复述问题，画出结构图，确保没有答非所问。" },
+        { id: "d2", label: "提升维度：我是在优化“齿轮”，还是“整台机器”？", sub: "源自《七个思维模型》：确认当前努力的层次，优先解决更高维度的问题。" },
+        { id: "d3", label: "约束理论：找出当前最卡脖子的单一瓶颈", sub: "源自《七个思维模型》：把资源集中在限制整个系统产出的核心要素上。" }
+      ]},
+      { category: "第二步：拆解本质与构思方案", items: [
+        { id: "d4", label: "第一性原理：剥离“惯例”和“别人说”，回到最底层的真相", sub: "源自《超级思维》&《七个思维模型》：如果今天从零开始重构，最优解是什么？" },
+        { id: "d5", label: "逆向工作法（Working Backwards）：从终局目标倒推路径", sub: "源自《如何解题》：先定义清晰的成功状态，再一步步反推前置条件和里程碑。" },
+        { id: "d6", label: "类比与推广（发明家悖论）：联想类似旧问题，或剥离无关细节", sub: "源自《如何解题》：过去或跨领域是否解过类似题？把问题一般化是否反而更简单？" },
+        { id: "d7", label: "奥卡姆剃刀：先验证最简单、假设最少的解释", sub: "源自《超级思维》：避免一上来陷入复杂且无法验证的猜测。" }
+      ]},
+      { category: "第三步：排查偏见与校准风险", items: [
+        { id: "d8", label: "逆向思维避险：列出绝对会导致失败的因素并规避", sub: "源自《超级思维》：与其只问怎么成功，先问“做什么一定会毁掉这件事？”" },
+        { id: "d9", label: "能力圈与可证伪性：这件事在我的能力圈内吗？判断能被事实推翻吗？", sub: "源自《超级思维》：对圈外保持谦逊；找不到证伪条件的观点要打问号。" },
+        { id: "d10", label: "清除五大认知偏见", sub: "源自《超级思维》：排查确认偏见、沉没成本、可得性偏见、锚定效应与基本归因错误。" },
+        { id: "d11", label: "人际校准：使用汉隆的剃刀与最善意解读", sub: "源自《超级思维》：能解释为疏忽的不要归结为恶意；制定规则时引入“无知之幕”。" },
+        { id: "d12", label: "概率校准：用贝叶斯思维与均值回归看待结果", sub: "源自《超级思维》：随新证据动态调整概率，不把极端运气误认为长期能力。" }
+      ]},
+      { category: "第四步：按时间轴分配精力与决策", items: [
+        { id: "d13", label: "长期人生选择：最小遗憾模型", sub: "源自《七个思维模型》：站在生命终点回望，我会最遗憾没去做哪件事？" },
+        { id: "d14", label: "中期资源分配（1–10年）：二八法则", sub: "源自《七个思维模型》：聚焦能带来 80% 价值的那 20% 关键行动与关系。" },
+        { id: "d15", label: "短期项目筛选（1–数月）：ICE 模型打分", sub: "源自《七个思维模型》：对影响力、信心、易用性分别打 1–10 分，优先做均分最高的。" },
+        { id: "d16", label: "日常时间分配：艾森豪威尔矩阵", sub: "源自《七个思维模型》：按重要与紧急划分四象限，优先处理重要不紧急的事。" }
+      ]},
+      { category: "第五步：审慎执行与闭环复盘", items: [
+        { id: "d17", label: "纪律执行：检查每一步的逻辑是否正确", sub: "源自《如何解题》：执行不等于无脑往前冲，关键节点要做到心里有底。" },
+        { id: "d18", label: "记录决策日记与定期复盘", sub: "源自《超级思维》&《如何解题》：用五问法追查根因，把经验沉淀为可复用的工具。" }
+      ]}
+    ];
+
+    const CYCLE_DATA = [
+      { category: "每日：学习 6 步闭环（40–50 分钟）", items: [
+        { id: "c1", label: "1. 启动破冰（2 分钟）：物理隔离手机并定极小目标", sub: "手机放另一个房间，桌面只留当前工具；定一个不可能失败的起步动作。" },
+        { id: "c2", label: "2. 观察模仿（5–10 分钟）：先看 1 个高手范例", sub: "不盲目闷头试错，先建立“好标准”和正确思路。" },
+        { id: "c3", label: "3. 聚焦刻意练（20–25 分钟）：踩在“金发女孩区”产出", sub: "选难度略高于当前水平的薄弱点动手练习，先追求数量和完成，再追求完美。" },
+        { id: "c4", label: "4. 换脑修复（5 分钟）：起身活动、短暂切换", sub: "喝水、拉伸或远眺，防止注意力疲劳后被走神接管。" },
+        { id: "c5", label: "5. 反馈校准（5–10 分钟）：拿到即时反馈并微调", sub: "对照标准、跑测试、复述或请人看，找出具体错在哪里。" },
+        { id: "c6", label: "6. 收尾奖励（2 分钟）：可视化记录 + 即时小惊喜", sub: "打勾记录进度，写下今天解决的 1 个问题；保证睡眠和有氧运动维护精力底座。" }
+      ]},
+      { category: "每周日：复盘与校准（10 分钟）", items: [
+        { id: "c7", label: "清点工具箱：这周新装进了哪个实用工具或方法？", sub: "确认自己是在有针对性地攻克弱点，而不是机械重复。" },
+        { id: "c8", label: "检查变化度：练习有没有变换场景或角度？", sub: "安排下周换个更真实的任务去用一下，提升迁移力。" },
+        { id: "c9", label: "定位周卡点：本周最大卡点怎么降级或加反馈？", sub: "难度太高就拆小（MVP），反馈不够就找参考标准或同伴核对。" }
+      ]},
+      { category: "每半月：系统与决策检查（20 分钟）", items: [
+        { id: "c10", label: "系统视角审视：检查当前核心瓶颈（约束理论）", sub: "抽离日常琐事，确认自己是在优化“整台机器”还是只盯着“齿轮”。" },
+        { id: "c11", label: "时间轴校准：用二八法则 / ICE / 艾森豪威尔矩阵重新排期", sub: "砍掉低价值投入，把未来两周的精力锁定在高回报的关键动作上。" },
+        { id: "c12", label: "决策日记与偏见自查：新增或复盘 1 篇记录", sub: "做一次逆向避险和偏见排查，沉淀一句规则：“下次遇到____，优先____，避免____。”" }
+      ]}
+    ];
+
+    const TPL_SHORT = `# 快记：[一句话决定]（YYYY-MM-DD）\n\n- **目标**：我真正想达成什么结果？\n- **选择与底线**：我决定 ____（最坏不能接受的结果是 ____，怎么防？）\n- **概率与撤退线**：我觉得有 ____% 的把握；如果出现 ____，说明我想错了，立刻调整。\n- **偏见速查**：☐ 没因沉没成本硬撑 ☐ 找过一个反对意见\n\n### 复盘（2 周 / 1 个月后填）\n- **实际结果**：符合预期 / 超预期 / 不如预期（____）\n- **一句话经验**：下次遇到 ____，优先 ____，避免 ____。`;
+
+    const TPL_FULL = `# 决策日记：[一句话标题]\n\n- **日期**：YYYY-MM-DD\n- **复盘提醒日**：YYYY-MM-DD\n- **决策类别**：工作项目 / 职业发展 / 合作与人际 / 财务与投入 / 个人成长\n- **当前情绪状态**：平静 / 焦虑 / 兴奋 / 疲惫\n\n### 一、决策前：把思考固定下来\n- **核心问题（未知量）**：\n- **已知关键事实与数据**：\n- **硬性限制条件**：\n- **最终选择与备选方案**：\n- **预期结果（终局倒推）**：\n- **逆向避险**：\n- **成功概率预估**：____%\n- **可证伪条件**：\n\n### 二、决策后：闭环复盘\n- **结果 vs 预期**：\n- **实际结果与根因**：\n- **更新后成功率**：____%\n- **一句话规则**：下次遇到 ________，优先 ________，避免 ________。`;
+
+    const CHECK_KEY = "pg_manual_checked_v1";
+    const DIARY_KEY = "pg_decision_diaries_v1";
+    let currentMode = "short";
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function loadJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+      catch { return fallback; }
+    }
+
+    function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+    function renderChecklist(containerId, data, groupKey) {
+      const container = document.getElementById(containerId);
+      const state = loadJSON(CHECK_KEY, {});
+      container.innerHTML = "";
+      data.forEach(group => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h2 class="cat-title">${group.category}</h2>`;
+        group.items.forEach(item => {
+          const checked = !!state[item.id];
+          const labelEl = document.createElement("label");
+          labelEl.className = "checklist-item" + (checked ? " checked" : "");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = checked;
+          input.addEventListener("change", () => {
+            const s = loadJSON(CHECK_KEY, {});
+            s[item.id] = input.checked;
+            saveJSON(CHECK_KEY, s);
+            labelEl.classList.toggle("checked", input.checked);
+            updateProgress(groupKey, data);
+          });
+          const content = document.createElement("div");
+          content.className = "item-content";
+          content.innerHTML = `<div class="item-label">${item.label}</div><div class="item-sub">${item.sub}</div>`;
+          labelEl.append(input, content);
+          card.appendChild(labelEl);
+        });
+        container.appendChild(card);
+      });
+      updateProgress(groupKey, data);
+    }
+
+    function updateProgress(groupKey, data) {
+      const state = loadJSON(CHECK_KEY, {});
+      let total = 0, done = 0;
+      data.forEach(g => g.items.forEach(i => { total++; if (state[i.id]) done++; }));
+      document.getElementById(`prog-${groupKey}`).style.width = `${total ? Math.round(done / total * 100) : 0}%`;
+      document.getElementById(`text-${groupKey}`).textContent = `${done} / ${total}`;
+    }
+
+    function resetGroup(groupKey) {
+      const data = groupKey === "decision" ? DECISION_DATA : CYCLE_DATA;
+      const state = loadJSON(CHECK_KEY, {});
+      data.forEach(g => g.items.forEach(i => delete state[i.id]));
+      saveJSON(CHECK_KEY, state);
+      renderChecklist(`list-${groupKey}`, data, groupKey);
+      toast("已重置勾选进度");
+    }
+
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+    function setFormMode(mode) {
+      currentMode = mode;
+      document.getElementById("mode-short").classList.toggle("active", mode === "short");
+      document.getElementById("mode-full").classList.toggle("active", mode === "full");
+      document.getElementById("fields-short").style.display = mode === "short" ? "block" : "none";
+      document.getElementById("fields-full").style.display = mode === "full" ? "block" : "none";
+    }
+
+    function readForm() {
+      return {
+        id: document.getElementById("f-id").value || String(Date.now()),
+        mode: currentMode,
+        title: document.getElementById("f-title").value.trim() || "未命名决策",
+        date: document.getElementById("f-date").value || todayStr(),
+        sGoal: document.getElementById("s-goal").value.trim(),
+        sChoice: document.getElementById("s-choice").value.trim(),
+        sProb: document.getElementById("s-prob").value.trim(),
+        sStop: document.getElementById("s-stop").value.trim(),
+        sB1: document.getElementById("s-b1").checked,
+        sB2: document.getElementById("s-b2").checked,
+        flReviewDate: document.getElementById("fl-review-date").value,
+        flCat: document.getElementById("fl-cat").value,
+        flMood: document.getElementById("fl-mood").value,
+        flProblem: document.getElementById("fl-problem").value.trim(),
+        flFacts: document.getElementById("fl-facts").value.trim(),
+        flLimits: document.getElementById("fl-limits").value.trim(),
+        flChoice: document.getElementById("fl-choice").value.trim(),
+        flOutcome: document.getElementById("fl-outcome").value.trim(),
+        flPremortem: document.getElementById("fl-premortem").value.trim(),
+        flProb: document.getElementById("fl-prob").value.trim(),
+        flFalsify: document.getElementById("fl-falsify").value.trim(),
+        flB1: document.getElementById("fl-b1").checked,
+        flB2: document.getElementById("fl-b2").checked,
+        flB3: document.getElementById("fl-b3").checked,
+        rGap: document.getElementById("r-gap").value,
+        rNewProb: document.getElementById("r-new-prob").value.trim(),
+        rActual: document.getElementById("r-actual").value.trim(),
+        rRule: document.getElementById("r-rule").value.trim()
+      };
+    }
+
+    function entryToMarkdown(e) {
+      if (e.mode === "short") {
+        return `# 快记：${e.title}（${e.date}）
+
+- **目标**：${e.sGoal || "—"}
+- **选择与底线**：${e.sChoice || "—"}
+- **概率与撤退线**：把握 ${e.sProb ? e.sProb + "%" : "—"}；撤退线：${e.sStop || "—"}
+- **偏见速查**：${e.sB1 ? "☑" : "☐"} 没因沉没成本硬撑 ${e.sB2 ? "☑" : "☐"} 找过反对意见
+
+### 复盘
+- **结果 vs 预期**：${e.rGap || "暂未复盘"}${e.rNewProb ? `（更新后把握：${e.rNewProb}%）` : ""}
+- **实际结果与根因**：${e.rActual || "—"}
+- **一句话经验**：${e.rRule || "—"}`;
+      }
+      return `# 决策日记：${e.title}
+
+- **日期**：${e.date}
+- **复盘提醒日**：${e.flReviewDate || "—"}
+- **决策类别**：${e.flCat}
+- **当前情绪状态**：${e.flMood}
+
+### 一、决策前：把思考固定下来
+- **核心问题（未知量）**：${e.flProblem || "—"}
+- **已知关键事实与数据**：${e.flFacts || "—"}
+- **硬性限制条件**：${e.flLimits || "—"}
+- **最终选择与备选方案**：${e.flChoice || "—"}
+- **预期结果（终局倒推）**：${e.flOutcome || "—"}
+- **逆向避险**：${e.flPremortem || "—"}
+- **成功概率预估**：${e.flProb ? e.flProb + "%" : "—"}
+- **可证伪条件**：${e.flFalsify || "—"}
+- **偏见自查**：${e.flB1 ? "☑" : "☐"} 确认偏见 ${e.flB2 ? "☑" : "☐"} 沉没成本 ${e.flB3 ? "☑" : "☐"} 能力圈
+
+### 二、决策后：闭环复盘
+- **结果 vs 预期**：${e.rGap || "暂未复盘"}${e.rNewProb ? `（贝叶斯更新后：${e.rNewProb}%）` : ""}
+- **实际结果与根因**：${e.rActual || "—"}
+- **一句话规则**：${e.rRule || "—"}`;
+    }
+
+    function downloadMd(entry) {
+      const md = entryToMarkdown(entry);
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeTitle = entry.title.replace(/[\\/:*?"<>|]/g, "_").slice(0, 30);
+      a.href = url;
+      a.download = `decision-${entry.date}-${safeTitle}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveEntry(alsoDownload) {
+      const entry = readForm();
+      const list = loadJSON(DIARY_KEY, []);
+      const idx = list.findIndex(item => item.id === entry.id);
+      if (idx >= 0) list[idx] = entry;
+      else list.unshift(entry);
+      saveJSON(DIARY_KEY, list);
+      renderHistory();
+      if (alsoDownload) {
+        downloadMd(entry);
+        toast("已保存并导出 Markdown 文件");
+      } else {
+        toast("已保存到本地历史记录");
+      }
+      document.getElementById("f-id").value = entry.id;
+      document.getElementById("form-heading").textContent = "编辑决策日记";
+    }
+
+    function loadEntryToForm(id) {
+      const e = loadJSON(DIARY_KEY, []).find(item => item.id === id);
+      if (!e) return;
+      setFormMode(e.mode || "short");
+      document.getElementById("form-heading").textContent = "编辑决策日记";
+      document.getElementById("f-id").value = e.id;
+      document.getElementById("f-title").value = e.title || "";
+      document.getElementById("f-date").value = e.date || todayStr();
+      document.getElementById("s-goal").value = e.sGoal || "";
+      document.getElementById("s-choice").value = e.sChoice || "";
+      document.getElementById("s-prob").value = e.sProb || "";
+      document.getElementById("s-stop").value = e.sStop || "";
+      document.getElementById("s-b1").checked = !!e.sB1;
+      document.getElementById("s-b2").checked = !!e.sB2;
+      document.getElementById("fl-review-date").value = e.flReviewDate || "";
+      document.getElementById("fl-cat").value = e.flCat || "工作项目";
+      document.getElementById("fl-mood").value = e.flMood || "平静";
+      document.getElementById("fl-problem").value = e.flProblem || "";
+      document.getElementById("fl-facts").value = e.flFacts || "";
+      document.getElementById("fl-limits").value = e.flLimits || "";
+      document.getElementById("fl-choice").value = e.flChoice || "";
+      document.getElementById("fl-outcome").value = e.flOutcome || "";
+      document.getElementById("fl-premortem").value = e.flPremortem || "";
+      document.getElementById("fl-prob").value = e.flProb || "";
+      document.getElementById("fl-falsify").value = e.flFalsify || "";
+      document.getElementById("fl-b1").checked = !!e.flB1;
+      document.getElementById("fl-b2").checked = !!e.flB2;
+      document.getElementById("fl-b3").checked = !!e.flB3;
+      document.getElementById("r-gap").value = e.rGap || "";
+      document.getElementById("r-new-prob").value = e.rNewProb || "";
+      document.getElementById("r-actual").value = e.rActual || "";
+      document.getElementById("r-rule").value = e.rRule || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast("已载入到表单，可继续编辑或复盘");
+    }
+
+    function clearForm() {
+      document.getElementById("form-heading").textContent = "新建决策日记";
+      document.getElementById("f-id").value = "";
+      document.querySelectorAll("#tab-templates input[type='text'], #tab-templates input[type='number'], #tab-templates textarea").forEach(el => el.value = "");
+      document.querySelectorAll("#tab-templates input[type='checkbox']").forEach(el => el.checked = false);
+      document.getElementById("f-date").value = todayStr();
+      document.getElementById("r-gap").value = "";
+    }
+
+    function deleteEntry(id) {
+      const list = loadJSON(DIARY_KEY, []).filter(item => item.id !== id);
+      saveJSON(DIARY_KEY, list);
+      renderHistory();
+      toast("已删除记录");
+    }
+
+    function renderHistory() {
+      const list = loadJSON(DIARY_KEY, []);
+      document.getElementById("history-count").textContent = `${list.length} 条`;
+      const container = document.getElementById("history-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">还没有保存过决策日记，填写上方表单即可开始记录。</div>`;
+        return;
+      }
+      container.innerHTML = "";
+      list.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        const modeText = e.mode === "short" ? "极简版" : "完整版";
+        const statusText = e.rGap ? `已复盘：${e.rGap}` : "待复盘";
+        div.innerHTML = `
+          <div class="history-top">
+            <div class="history-title">${e.title}<span class="badge">${modeText}</span><span class="badge">${statusText}</span></div>
+            <div class="history-meta">${e.date}</div>
+          </div>
+          ${e.rRule ? `<div class="item-sub">规则：${e.rRule}</div>` : ""}
+          <div class="history-actions">
+            <button class="btn" onclick="loadEntryToForm('${e.id}')">编辑 / 复盘</button>
+            <button class="btn" onclick="copyEntryMd('${e.id}')">复制 MD</button>
+            <button class="btn" onclick="exportEntryMd('${e.id}')">导出 .md</button>
+            <button class="btn btn-danger" onclick="deleteEntry('${e.id}')">删除</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function copyCurrentFormMd() {
+      navigator.clipboard.writeText(entryToMarkdown(readForm())).then(() => toast("已复制当前 Markdown"));
+    }
+
+    function copyEntryMd(id) {
+      const e = loadJSON(DIARY_KEY, []).find(item => item.id === id);
+      if (e) navigator.clipboard.writeText(entryToMarkdown(e)).then(() => toast("已复制 Markdown"));
+    }
+
+    function exportEntryMd(id) {
+      const e = loadJSON(DIARY_KEY, []).find(item => item.id === id);
+      if (e) { downloadMd(e); toast("已导出 .md 文件"); }
+    }
+
+    function copyText(id) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => toast("已复制到剪贴板"));
+    }
+
+    function shareApp() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: "个人成长操作手册 & 决策日记", url }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url).then(() => toast("已复制页面网址"));
+      }
+    }
+
+    // 一键导出所有勾选进度与决策日记历史为 JSON 备份
+    function exportBackup() {
+      const backup = {
+        app: "personal-growth-os",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        checked: loadJSON(CHECK_KEY, {}),
+        diaries: loadJSON(DIARY_KEY, [])
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `personal-growth-backup-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("已导出 JSON 备份文件");
+    }
+
+    // 从 JSON 备份文件恢复（覆盖当前本地数据）
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!data || (typeof data.checked !== "object" && !Array.isArray(data.diaries))) {
+            throw new Error("格式不匹配");
+          }
+          if (!confirm("导入将覆盖当前浏览器里的勾选进度和决策日记历史，确定继续吗？")) {
+            event.target.value = "";
+            return;
+          }
+          if (data.checked && typeof data.checked === "object") {
+            saveJSON(CHECK_KEY, data.checked);
+          }
+          if (Array.isArray(data.diaries)) {
+            saveJSON(DIARY_KEY, data.diaries);
+          }
+          renderChecklist("list-decision", DECISION_DATA, "decision");
+          renderChecklist("list-cycle", CYCLE_DATA, "cycle");
+          renderHistory();
+          toast("数据恢复成功！");
+        } catch {
+          toast("导入失败：请选择有效的备份 JSON 文件");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("f-date").value = todayStr();
+    document.getElementById("tpl-short").textContent = TPL_SHORT;
+    document.getElementById("tpl-full").textContent = TPL_FULL;
+    renderChecklist("list-decision", DECISION_DATA, "decision");
+    renderChecklist("list-cycle", CYCLE_DATA, "cycle");
+    renderHistory();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "个人成长操作手册 & 决策清单",
+  "short_name": "成长手册",
+  "description": "靠系统而不是意志力：决策检查清单、决策日记与每日学习闭环",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
